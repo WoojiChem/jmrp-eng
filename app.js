@@ -953,7 +953,7 @@ async function viewDaily(q) {
     <td data-l="한 일"><textarea name="r_content" placeholder="오늘 한 일 (결과 위주로)">${esc(l ? l.content : "")}</textarea></td>
     <td class="w-h" data-l="시간(h)"><input type="number" name="r_hours" min="0" max="24" step="0.5" value="${l && l.hours !== null && l.hours !== undefined ? hrs(l.hours) : ""}" placeholder="h"></td>
     <td class="w-p" data-l="진행률 갱신(%)"><input type="number" name="r_progress" min="0" max="100" step="5" value="${l && l.progress !== null && l.progress !== undefined ? l.progress : ""}" placeholder="%"></td>
-    <td class="w-ph" data-l="현장 사진 (업무 선택 시)"><label class="fu-f" title="현장 사진 — 고른 업무의 '작업 중' 사진으로 저장">📷<input type="file" name="r_photo" accept="image/*" multiple></label></td></tr>`;
+    <td class="w-ph" data-l="현장 사진 (업무 선택 시)"><label class="fu-f" title="현장 사진 — 선택한 업무의 '작업 중' 사진으로 저장">📷<input type="file" name="r_photo" accept="image/*" multiple></label></td></tr>`;
   const planRow = (l, i) => `<tr><td class="no">${i + 1}</td><td class="w-item" data-l="업무">${itemSelect("p_item", r.choices, who, l ? l.item_id : null)}</td>
     <td data-l="할 일"><textarea name="p_content" placeholder="내일 할 일">${esc(l ? l.content : "")}</textarea></td></tr>`;
   const fill = (list) => list.concat(Array(list.length ? 2 : 3).fill(null));            // EngWork: 있는 줄 + 빈 줄 2 (없으면 3)
@@ -967,7 +967,7 @@ async function viewDaily(q) {
         ${dl ? `· <span class="muted small">저장 ${dt(dl.updated_at)}${dl.written_by !== who.id ? ` (대리 작성 ${esc(dl.writer || "")})` : ""}</span>` : '· <span class="badge al-overdue">미작성</span>'}</div></div></div>
     ${signbox(r.flow, r.signs, "daily", dl ? dl.id : null)}</div>
   ${ed ? `<form id="f-daily">
-    <div class="sec-title">1. 금일 실적 <span class="sub">업무를 고르면 그 업무의 진행 내역에 쌓입니다 · 진행률을 적으면 업무 진행률도 바뀝니다 · 📷 = 현장 사진
+    <div class="sec-title">1. 금일 실적 <span class="sub">업무를 선택하면 그 업무의 진행 내역에 쌓입니다 · 진행률을 적으면 업무 진행률도 바뀝니다 · 📷 = 현장 사진
       ${r.carried && !dl ? '<br><span class="badge al-soon">지난 일지의 \'명일 계획\'을 불러왔습니다 — 실제 한 일로 고치세요</span>' : ""}</span></div>
     <table class="rows fixed"><thead><tr><th style="width:36px">No</th><th style="width:30%">업무</th><th>한 일</th><th style="width:72px">시간(h)</th><th style="width:80px">진행률</th><th style="width:54px">사진</th></tr></thead>
       <tbody id="done">${fill(r.done).map(doneRow).join("")}</tbody></table>
@@ -1011,7 +1011,7 @@ async function viewDaily(q) {
       hours: tr.querySelector('[name="r_hours"]').value, progress: tr.querySelector('[name="r_progress"]').value,
       files: tr.querySelector('[name="r_photo"]').files }));
     const bad = done.findIndex((x) => x.files.length && !x.item_id);
-    if (bad >= 0) { toast(`${bad + 1}번째 줄: 사진은 업무를 고른 줄에만 붙일 수 있습니다.`, "error"); return; }
+    if (bad >= 0) { toast(`${bad + 1}번째 줄: 사진은 업무를 선택한 줄에만 붙일 수 있습니다.`, "error"); return; }
     const plan = [...document.querySelectorAll("#plan tr")].map((tr) => ({ item_id: tr.querySelector('[name="p_item"]').value || null,
                                                                           content: tr.querySelector('[name="p_content"]').value }));
     const btn = fm.querySelector("button.btn");
